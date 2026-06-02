@@ -8,15 +8,15 @@ const OPCIONES = [
     titulo: 'Radicar una solicitud',
     desc: 'Presente su petición, queja, reclamo, tutela o solicitud de información ante la Corte Suprema de Justicia.',
     accion: 'Radicar ahora',
-    color: 'bg-[--inst-azul] hover:bg-[--inst-azul-claro]',
+    accionBg: 'var(--inst-azul)',
   },
   {
     to: '/consulta',
     icon: Search,
     titulo: 'Consultar estado',
     desc: 'Conozca el estado de su solicitud ingresando el número de radicado que recibió al momento de radicar.',
-    accion: 'Consultar',
-    color: 'bg-[--inst-rojo] hover:bg-red-700',
+    accion: 'Consultar estado',
+    accionBg: 'var(--inst-rojo)',
   },
 ]
 
@@ -45,38 +45,48 @@ const INFO = [
 
 export default function Home() {
   return (
-    <div className="space-y-10">
+    <div className="space-y-8">
+
       {/* Hero */}
-      <section className="text-center space-y-3 py-4">
-        <h1 className="text-3xl font-bold text-[--inst-azul]">
-          Portal de Atención al Ciudadano
-        </h1>
-        <p className="text-[--text-muted] max-w-xl mx-auto text-base leading-relaxed">
+      <section className="text-center space-y-2 py-2">
+        <h2 className="text-2xl font-bold" style={{ color: 'var(--inst-azul)' }}>
+          Bienvenido al Portal de Atención al Ciudadano
+        </h2>
+        <p className="max-w-xl mx-auto text-sm leading-relaxed" style={{ color: 'var(--subtle)' }}>
           Radique o consulte peticiones, quejas, reclamos, tutelas y solicitudes
           de información dirigidas a la Corte Suprema de Justicia de Colombia.
         </p>
       </section>
 
       {/* Tarjetas de acción */}
-      <section className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-        {OPCIONES.map(({ to, icon: Icon, titulo, desc, accion, color }) => (
+      <section className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        {OPCIONES.map(({ to, icon: Icon, titulo, desc, accion, accionBg }) => (
           <div
             key={to}
-            className="bg-[--surface] border border-[--border] rounded-xl p-6 flex flex-col gap-4 shadow-sm"
+            className="bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--border2)] hover:shadow-md rounded-xl p-5 flex flex-col gap-4 transition-all duration-200 cursor-default"
+            style={{ ['--tw-translate-y' as string]: '0px' }}
+            onMouseEnter={e => { (e.currentTarget as HTMLElement).style.transform = 'translateY(-3px)' }}
+            onMouseLeave={e => { (e.currentTarget as HTMLElement).style.transform = 'translateY(0)' }}
           >
-            <div className="flex items-center gap-3">
-              <div className="p-2 rounded-lg bg-[--bg]">
-                <Icon size={24} className="text-[--inst-azul]" />
-              </div>
-              <h2 className="text-lg font-semibold text-[--text]">{titulo}</h2>
+            {/* Ícono */}
+            <div
+              className="w-10 h-10 rounded-lg flex items-center justify-center"
+              style={{ backgroundColor: 'var(--surface2)' }}
+            >
+              <Icon size={20} style={{ color: 'var(--inst-azul)' }} />
             </div>
-            <p className="text-sm text-[--text-muted] leading-relaxed flex-1">{desc}</p>
+
+            {/* Texto */}
+            <div className="flex-1 space-y-1">
+              <h3 className="text-sm font-semibold" style={{ color: 'var(--text)' }}>{titulo}</h3>
+              <p className="text-xs leading-relaxed" style={{ color: 'var(--subtle)' }}>{desc}</p>
+            </div>
+
+            {/* Botón */}
             <Link
               to={to}
-              className={[
-                'inline-block text-center text-white text-sm font-medium px-5 py-2.5 rounded-lg transition-colors no-underline',
-                color,
-              ].join(' ')}
+              className="inline-block text-center text-white text-xs font-medium px-4 py-2 rounded-lg no-underline transition-opacity duration-150 hover:opacity-85"
+              style={{ backgroundColor: accionBg }}
             >
               {accion}
             </Link>
@@ -84,21 +94,23 @@ export default function Home() {
         ))}
       </section>
 
-      {/* Información útil */}
-      <section className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+      {/* Tarjetas de información */}
+      <section className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         {INFO.map(({ icon: Icon, titulo, items }) => (
           <div
             key={titulo}
-            className="bg-[--surface] border border-[--border] rounded-xl p-6 space-y-3"
+            className="bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--border2)] hover:shadow-sm rounded-xl p-5 space-y-3 transition-all duration-200 cursor-default"
           >
-            <div className="flex items-center gap-2 text-[--inst-azul]">
-              <Icon size={18} />
-              <h3 className="font-semibold text-sm">{titulo}</h3>
+            <div className="flex items-center gap-2">
+              <Icon size={15} style={{ color: 'var(--inst-azul)' }} />
+              <h3 className="text-xs font-semibold uppercase tracking-wide" style={{ color: 'var(--text2)' }}>
+                {titulo}
+              </h3>
             </div>
             <ul className="space-y-1.5">
               {items.map((item) => (
-                <li key={item} className="text-sm text-[--text-muted] flex gap-2">
-                  <span className="text-[--inst-amarillo] font-bold mt-0.5">•</span>
+                <li key={item} className="text-xs flex gap-2" style={{ color: 'var(--subtle)' }}>
+                  <span className="font-bold shrink-0" style={{ color: 'var(--inst-amarillo)' }}>•</span>
                   {item}
                 </li>
               ))}
@@ -108,9 +120,13 @@ export default function Home() {
       </section>
 
       {/* Aviso legal */}
-      <p className="text-xs text-center text-[--text-muted] border-t border-[--border] pt-6">
-        Este portal es el canal oficial de la Corte Suprema de Justicia de Colombia para la recepción y seguimiento de solicitudes ciudadanas.
-        Para comunicaciones urgentes llame a la línea gratuita <strong>018000 910615</strong>.
+      <p
+        className="text-xs text-center pt-5"
+        style={{ color: 'var(--muted)', borderTop: '1px solid var(--border)' }}
+      >
+        Canal oficial de la Corte Suprema de Justicia de Colombia.
+        Para comunicaciones urgentes llame a la línea gratuita{' '}
+        <strong style={{ color: 'var(--text2)' }}>018000 910615</strong>.
       </p>
     </div>
   )

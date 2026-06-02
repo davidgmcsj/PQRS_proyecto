@@ -1,5 +1,4 @@
 import { Link, useLocation } from 'react-router-dom'
-import { Scale } from 'lucide-react'
 
 const NAV = [
   { to: '/',                label: 'Inicio' },
@@ -11,52 +10,84 @@ export default function Header() {
   const { pathname } = useLocation()
 
   return (
-    <header className="w-full bg-[--inst-azul] shadow-md">
-      {/* Franja institucional superior */}
-      <div className="h-1.5 bg-[--inst-amarillo]" />
+    <header className="w-full shadow-md">
+      {/* Franja amarilla institucional superior */}
+      <div className="h-2 w-full" style={{ backgroundColor: 'var(--inst-amarillo)' }} />
 
-      <div className="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
-        {/* Logo + nombre */}
-        <Link to="/" className="flex items-center gap-3 text-white no-underline">
-          <img
-            src="/CorteTec.png"
-            alt="Corte Suprema de Justicia"
-            className="h-10 w-auto object-contain"
-            onError={(e) => {
-              e.currentTarget.style.display = 'none'
-            }}
-          />
-          <div className="leading-tight hidden sm:block">
-            <p className="text-xs font-normal text-white/70 uppercase tracking-widest">
-              Corte Suprema de Justicia
-            </p>
-            <p className="text-sm font-semibold text-white">
-              Portal Ciudadano
-            </p>
-          </div>
-          <Scale className="text-[--inst-amarillo] sm:hidden" size={24} />
-        </Link>
+      {/* Banda principal blanca — logo izquierda + nav derecha */}
+      <div className="w-full bg-white" style={{ borderBottom: '3px solid var(--inst-azul)' }}>
+        <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between gap-6">
 
-        {/* Navegación */}
-        <nav className="flex items-center gap-1">
-          {NAV.map(({ to, label }) => {
-            const active = pathname === to
-            return (
-              <Link
-                key={to}
-                to={to}
-                className={[
-                  'px-3 py-1.5 rounded text-sm transition-colors no-underline',
-                  active
-                    ? 'bg-white text-[--inst-azul] font-semibold'
-                    : 'text-white/90 hover:bg-white/10',
-                ].join(' ')}
+          {/* Logo + texto — izquierda */}
+          <div className="flex items-center gap-4">
+            <img
+              src="/CorteTec.png"
+              alt="Corte Suprema de Justicia de Colombia"
+              className="h-20 w-auto object-contain"
+              onError={(e) => { e.currentTarget.style.display = 'none' }}
+            />
+            <div className="flex flex-col gap-0.5">
+              <p
+                className="text-xs font-normal uppercase tracking-widest"
+                style={{ color: 'var(--inst-azul)', opacity: 0.65 }}
               >
-                {label}
-              </Link>
-            )
-          })}
-        </nav>
+                República de Colombia
+              </p>
+              <h1
+                className="text-2xl font-bold leading-tight"
+                style={{
+                  color: 'var(--inst-azul)',
+                  fontFamily: '"Bookman Old Style", "Book Antiqua", Georgia, serif',
+                }}
+              >
+                Portal Ciudadano
+              </h1>
+              <p
+                className="text-sm"
+                style={{ color: 'var(--inst-azul)', opacity: 0.8 }}
+              >
+                Consulta y Radicación de PQRS
+              </p>
+            </div>
+          </div>
+
+          {/* Navegación — derecha */}
+          <nav className="flex items-center gap-1">
+            {NAV.map(({ to, label }) => {
+              const active = pathname === to
+              return (
+                <Link
+                  key={to}
+                  to={to}
+                  className="px-4 py-2 rounded-lg text-sm font-medium no-underline transition-all duration-150"
+                  style={{
+                    backgroundColor: active ? 'var(--inst-azul)' : 'transparent',
+                    color: active ? '#ffffff' : 'var(--inst-azul)',
+                    border: `1px solid ${active ? 'var(--inst-azul)' : 'var(--border)'}`,
+                  }}
+                  onMouseEnter={e => {
+                    if (!active) {
+                      const el = e.currentTarget as HTMLElement
+                      el.style.backgroundColor = 'var(--inst-azul)'
+                      el.style.color = '#ffffff'
+                      el.style.borderColor = 'var(--inst-azul)'
+                    }
+                  }}
+                  onMouseLeave={e => {
+                    if (!active) {
+                      const el = e.currentTarget as HTMLElement
+                      el.style.backgroundColor = 'transparent'
+                      el.style.color = 'var(--inst-azul)'
+                      el.style.borderColor = 'var(--border)'
+                    }
+                  }}
+                >
+                  {label}
+                </Link>
+              )
+            })}
+          </nav>
+        </div>
       </div>
     </header>
   )

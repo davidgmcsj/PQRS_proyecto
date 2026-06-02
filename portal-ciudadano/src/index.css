@@ -3,17 +3,27 @@
 :root {
   /* Colores institucionales Corte Suprema de Justicia */
   --inst-azul:     #003399;
-  --inst-azul-claro: #1a4dbf;
   --inst-amarillo: #FFCC00;
   --inst-rojo:     #CC0033;
 
-  /* Superficie */
-  --bg:       #f4f6fb;
-  --surface:  #ffffff;
-  --border:   #d1d9e8;
-  --text:     #1a1f36;
-  --text-muted: #6b7280;
-  --primary:  var(--inst-azul);
+  /* Paleta de superficie — alineada con app interna */
+  --bg:           #F4F5F7;
+  --surface:      #FFFFFF;
+  --surface2:     #F0F1F4;
+  --surface3:     #E8E9ED;
+  --border:       #E2E4E9;
+  --border2:      #D0D3DB;
+  --muted:        #9CA3AF;
+  --subtle:       #6B7280;
+  --text:         #0F1117;
+  --text2:        #4B5563;
+  --primary:      #003399;
+  --success:      #16A34A;
+  --success-dim:  #F0FDF4;
+  --warning:      #FFCC00;
+  --warning-dim:  #FFFDE7;
+  --danger:       #CC0033;
+  --danger-dim:   #FEF2F2;
 }
 
 * {
@@ -21,10 +31,12 @@
 }
 
 body {
-  font-family: "Bookman Old Style", Georgia, "Times New Roman", serif;
+  margin: 0;
+  font-size: 15px;
   background-color: var(--bg);
   color: var(--text);
-  margin: 0;
+  font-family: "Bookman Old Style", "Book Antiqua", Georgia, serif;
+  -webkit-font-smoothing: antialiased;
   min-height: 100vh;
 }
 
@@ -32,4 +44,4 @@ body {
 ::-webkit-scrollbar        { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track  { background: transparent; }
 ::-webkit-scrollbar-thumb  { background: var(--border); border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+::-webkit-scrollbar-thumb:hover { background: var(--border2); }
