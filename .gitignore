@@ -1,0 +1,27 @@
+# Memoria local de Claude Code — contiene datos personales y contexto privado
+.claude/
+
+# Carpeta de respaldo sin código fuente útil
+respaldo_portal/
+
+# Proyecto de referencia externo — no es código propio
+user.identity.front-main/
+
+# Configuración local del editor
+.vscode/
+
+# Variables de entorno con credenciales reales
+**/.env.local
+**/.env.*.local
+**/.env.production
+**/.env.staging
+
+# Dependencias — cada desarrollador instala las suyas
+**/node_modules/
+
+# Build outputs
+**/dist/
+**/dist-ssr/
+
+# Logs
+**/*.log

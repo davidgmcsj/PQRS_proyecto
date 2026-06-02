@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+:root {
+  /* Colores institucionales Corte Suprema de Justicia */
+  --inst-azul:     #003399;
+  --inst-azul-claro: #1a4dbf;
+  --inst-amarillo: #FFCC00;
+  --inst-rojo:     #CC0033;
+
+  /* Superficie */
+  --bg:       #f4f6fb;
+  --surface:  #ffffff;
+  --border:   #d1d9e8;
+  --text:     #1a1f36;
+  --text-muted: #6b7280;
+  --primary:  var(--inst-azul);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Bookman Old Style", Georgia, "Times New Roman", serif;
+  background-color: var(--bg);
+  color: var(--text);
+  margin: 0;
+  min-height: 100vh;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar        { width: 6px; height: 6px; }
+::-webkit-scrollbar-track  { background: transparent; }
+::-webkit-scrollbar-thumb  { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
